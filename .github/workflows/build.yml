@@ -1,4 +1,4 @@
-herename: Build APK
+name: Build APK
 
 on:
   push:
@@ -172,6 +172,8 @@ jobs:
 
     - name: Setup Gradle
       uses: gradle/actions/setup-gradle@v3
+      with:
+        gradle-version: '8.4'
 
     - name: Build Debug APK
       run: gradle assembleDebug --stacktrace
@@ -181,4 +183,3 @@ jobs:
       with:
         name: VideoCompressor_HosseinZare
         path: app/build/outputs/apk/debug/*.apk
-
